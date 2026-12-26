@@ -1,0 +1,9 @@
+node_modules/
+.npm-cache/
+dist/
+.netlify/
+.env
+.env.*
+!.env.example
+.work/
+*.tmp

@@ -1,0 +1,49 @@
+# BasePulse — Beyond Transactions
+
+Measure what brings users back, not just what brings them in.
+
+BasePulse compares repeat wallet activity on selected Base Mainnet DEX routers. The English-language dashboard includes a 7-, 14-, or 30-day activity view, cohort retention, a sortable protocol comparison, an experimental retention ranking, and links to the underlying contracts and example transactions. BasePulse is an independent project.
+
+## Run locally
+
+Use Node.js 24 and npm.
+
+```sh
+npm ci
+npm run dev
+npm test
+npm run build
+npm run preview
+```
+
+The latest verified aggregate snapshot is committed as `public/snapshot.json`. Vite copies it into `dist`; the browser reads it from the same origin. The dashboard and the production build require no RPC credentials or backend.
+
+## Refresh the on-chain snapshot
+
+```sh
+npm run collect
+```
+
+The collector reads finalized Base Mainnet blocks and transaction receipts through the [Tenderly public Base RPC](https://docs.tenderly.co/node-rpc/overview#public-endpoint-limits). It paces batches, retries transient HTTP failures and throttling, validates block and receipt identities, and atomically replaces the snapshot only after all 75 days are collected. Allow several minutes. An optional authorized `BASE_RPC_URL` can be set in the collector's shell or a local `.env`; see `.env.example`. Keep authenticated endpoints out of the frontend and version control.
+
+The snapshot publishes aggregate counts and a few public sample transaction hashes for verification. It records coverage, finalized head, dates, and collection time. Rebuild and deploy after refresh.
+
+## Deploy on Netlify
+
+Run `npm run build` before deploying. With an authenticated Netlify CLI on a team authorized to host this project, use the prebuilt `dist` folder. Substitute the actual team slug and choose an available site name:
+
+```sh
+npx netlify-cli deploy --site-name basepulse-analytics --team YOUR_TEAM_SLUG --dir=dist --no-build --prod
+```
+
+For a Git-connected deploy, import the `basepulse` repository into Netlify. The committed `netlify.toml` configures the build, publish directory, and static response headers. Check the returned production URL and confirm the snapshot date in the header. [Netlify deploy command reference](https://github.com/netlify/cli/blob/main/docs/commands/deploy.md).
+
+## Scope and limitations
+
+- Covers selected Aerodrome, Uniswap, and PancakeSwap routers. The dashboard lists every tracked address with links to the official deployment references.
+- Measures only sampled, successful top-level router calls. Important activity can occur through aggregators, pools, other contracts, and unsampled blocks. Counts and rates describe observations in the sample.
+- Cohort dates reflect first observation in this dataset. Address activity can represent automated callers, intermediaries, and accounts shared by several people. Incentive dates have not been classified.
+- A minimum of 30 addresses is required for each published retention rate. Ineligible results appear as N/A. Small percentages can vary with just a few additional observations.
+- Snapshots update when the collector runs and the site is rebuilt. There is no automatic collection schedule.
+
+See [Methodology](METHODOLOGY.md) for exact formulas, sampling rules, and source selection. Licensed under [MIT](LICENSE).
