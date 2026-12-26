@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Activity } from 'lucide-react';
 import { protocols } from './protocols.ts';
-import { dayLabel, count } from './format.ts';
+import { useFormat } from './format.ts';
 import type { ActivityRange, Snapshot } from './analytics.ts';
 
 export function ActivityChart({ metrics }: { metrics?: Snapshot['results'][ActivityRange] }) {
+  const { t, dayLabel, count } = useFormat();
   const [view, setView] = useState<'transactions' | 'wallets'>('transactions');
   const [hoverDay, setHoverDay] = useState<number>();
   const series = protocols.map(protocol => ({ ...protocol, points: metrics?.[protocol.id].daily ?? [] }));
@@ -22,17 +23,20 @@ export function ActivityChart({ metrics }: { metrics?: Snapshot['results'][Activ
 
   return <section className="panel trend-panel" aria-labelledby="activity-title">
     <div className="panel-header">
-      <div><h2 id="activity-title">Activity trend</h2><p>Daily activity across sampled blocks</p></div>
-      <div className="segments chart-switch" aria-label="Activity metric">
-        <button type="button" aria-pressed={view === 'transactions'} onClick={() => setView('transactions')}>Transactions</button>
-        <button type="button" aria-pressed={view === 'wallets'} onClick={() => setView('wallets')}>Wallets</button>
+      <div><h2 id="activity-title">{t('Activity trend', 'Aktivite trendi')}</h2><p>{t('Daily activity across sampled blocks', 'Örneklenen bloklarda günlük aktivite')}</p></div>
+      <div className="segments chart-switch" aria-label={t('Activity metric', 'Aktivite metriği')}>
+        <button type="button" aria-pressed={view === 'transactions'} onClick={() => setView('transactions')}>{t('Transactions', 'İşlemler')}</button>
+        <button type="button" aria-pressed={view === 'wallets'} onClick={() => setView('wallets')}>{t('Wallets', 'Cüzdanlar')}</button>
       </div>
     </div>
-    {days.length === 0 ? <div className="chart-empty"><Activity size={24} /><span>Activity data unavailable</span></div> :
+    {days.length === 0 ? <div className="chart-empty"><Activity size={24} /><span>{t('Activity data unavailable', 'Aktivite verisi yok')}</span></div> :
       <div className="chart" onPointerLeave={() => setHoverDay(undefined)}>
         <div className="axis-y" aria-hidden="true">{ticks.map(tick => <span key={tick}>{count(tick)}</span>)}</div>
         <div className="plot" tabIndex={0}
-          role="group" aria-label={`Daily ${view}. Use the left and right arrow keys to inspect the chart.`}
+          role="group" aria-label={t(
+            `Daily ${view}. Use the left and right arrow keys to inspect the chart.`,
+            `Günlük ${view === 'transactions' ? 'işlemler' : 'cüzdanlar'}. Grafiği incelemek için sol ve sağ ok tuşlarını kullan.`,
+          )}
           onBlur={() => setHoverDay(undefined)}
           onKeyDown={event => {
             if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;

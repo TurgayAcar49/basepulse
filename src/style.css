@@ -6,6 +6,15 @@
   src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
 }
 
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-024F;
+  src: url("@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2") format("woff2");
+}
+
 :root {
   font-family: "Inter Variable", "Segoe UI", system-ui, sans-serif;
   color: #edf2fc;
@@ -76,6 +85,9 @@ svg { flex-shrink: 0; }
 }
 .breadcrumb, .update { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; }
 .breadcrumb strong { color: #e0e8f7; font-weight: 600; }
+.topbar-actions { display: flex; align-items: center; gap: 11px; }
+.language-toggle { border: 1px solid var(--border); border-radius: 5px; padding: 5px 7px; min-height: 28px; background: #142037; color: #b6c9ea; font: 10px var(--mono); }
+.language-toggle:hover { color: white; background: #203655; }
 .update { font: 10px var(--mono); white-space: nowrap; }
 .status-dot { width: 6px; height: 6px; border-radius: 50%; background: #48d6a8; box-shadow: 0 0 0 3px #163c3a; }
 .status-dot.muted { background: #8999af; box-shadow: 0 0 0 3px #273447; }
@@ -213,6 +225,7 @@ footer > a { margin-left: auto; white-space: nowrap; }
   .breadcrumb > span, .breadcrumb > svg { display: none; }
   .breadcrumb strong, .update { font-size: 9px; }
   .update { gap: 6px; }
+  .topbar-actions { gap: 7px; }
   .hero { padding: 21px 15px; min-height: 0; }
   .hero h1 { font-size: clamp(31px, 8vw, 45px); }
   .hero p { font-size: 12px; }

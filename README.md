@@ -2,7 +2,7 @@
 
 Measure what brings users back, not just what brings them in.
 
-BasePulse compares repeat wallet activity on selected Base Mainnet DEX routers. The English-language dashboard includes a 7-, 14-, or 30-day activity view, cohort retention, a sortable protocol comparison, an experimental retention ranking, and links to the underlying contracts and example transactions. BasePulse is an independent project.
+BasePulse compares repeat wallet activity on selected Base Mainnet DEX routers. The dashboard includes a 7-, 14-, or 30-day activity view, cohort retention, a sortable protocol comparison, an experimental retention ranking, and links to the underlying contracts and example transactions. It opens in English and can switch to Turkish. BasePulse is an independent project.
 
 ## Run locally
 
@@ -46,4 +46,4 @@ For a Git-connected deploy, import the `basepulse` repository into Netlify. The 
 - A minimum of 30 addresses is required for each published retention rate. Ineligible results appear as N/A. Small percentages can vary with just a few additional observations.
 - Snapshots update when the collector runs and the site is rebuilt. There is no automatic collection schedule.
 
-See [Methodology](METHODOLOGY.md) for exact formulas, sampling rules, and source selection. Licensed under [MIT](LICENSE).
+See [Methodology](METHODOLOGY.md) for exact formulas, sampling rules, and source selection. The project is licensed under [MIT](LICENSE). Distributed fonts and libraries retain their [third-party notices](public/third-party-notices.txt).
