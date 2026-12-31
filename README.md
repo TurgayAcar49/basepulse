@@ -40,6 +40,16 @@ For a Git-connected deploy, import the `basepulse` repository into Netlify. The 
 
 ## Scope and limitations
 
+### Verified Analytics pilot
+
+Open [Verified Analytics](https://basepulse-analytics.netlify.app/#verified) to download the frozen report, calculate its SHA-256 digest and query its EAS timestamp on Base Sepolia. Verification works with a downloaded copy and an optional detached publisher proof. The report is checked byte-for-byte; JSON formatting changes produce a different hash. Its timestamp and publisher identity are shown separately from the analytics themselves.
+
+The designated publisher is `0x68351DBAa918eb713b8CBbe99FF720b6Ca7f21bf`. In a desktop browser with an EIP-6963 wallet extension, open **Publish pilot proof**, select that account, and switch to Base Sepolia. **Review timestamp** estimates gas before **Confirm in wallet** requests a zero-value EAS call with Builder Code `bc_yr4tdrip`. **Sign publisher proof** requests a separate EIP-712 signature that can be downloaded and shared with the report. Verification checks for finality before showing a finalized timestamp. Enter the transaction hash to check Builder Code attribution on a direct EAS transaction.
+
+The pilot targets injected browser-wallet flows, including MetaMask, Rabby, OKX Wallet and Coinbase Wallet. The receipt check covers direct EAS transactions. Mobile connectors and batched smart-account UserOperation attribution are outside the pilot. Wallet control and fees remain with the user. The analytics snapshot still describes Base Mainnet activity, while the pilot writes only to Base Sepolia. [Base Builder Codes](https://docs.base.org/specifications/builder-codes/for-app-developers) · [EAS timestamping](https://docs.attest.org/docs/developer-tools/eas-sdk)
+
+### Analytics coverage
+
 - Covers selected Aerodrome, Uniswap, and PancakeSwap routers. The dashboard lists every tracked address with links to the official deployment references.
 - Measures only sampled, successful top-level router calls. Important activity can occur through aggregators, pools, other contracts, and unsampled blocks. Counts and rates describe observations in the sample.
 - Cohort dates reflect first observation in this dataset. Address activity can represent automated callers, intermediaries, and accounts shared by several people. Incentive dates have not been classified.

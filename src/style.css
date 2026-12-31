@@ -177,6 +177,12 @@ tbody td { font-family: var(--mono); }
 .table-protocol { display: inline-flex; align-items: center; gap: 8px; }
 .score-value { color: #a0bcff; }
 .panel-note { padding: 11px 16px 14px; color: var(--muted); font-size: 11px; border-top: 1px solid var(--border); }
+.verified-entry { padding: 13px 16px 16px; color: var(--muted); font-size: 12px; }
+.verified-entry button, .verified-content button {
+  background: #182d4f; border: 1px solid #34517b; border-radius: 6px; color: #c6d8fb; padding: 8px 11px; font-size: 12px;
+}
+.verified-entry button:hover, .verified-content button:hover { background: #203655; }
+.verified-content button:disabled { opacity: .55; }
 .info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .prose { padding: 16px; color: #c2cee0; font-size: 12px; line-height: 1.7; }
 .prose h2 { color: #edf2fc; margin: 5px 0; }

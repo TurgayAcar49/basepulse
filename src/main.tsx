@@ -1,4 +1,4 @@
-import { StrictMode, useEffect, useState } from 'react';
+import { lazy, StrictMode, Suspense, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource/ibm-plex-mono/latin-400.css';
@@ -18,11 +18,13 @@ import { loadSnapshot } from './snapshot.ts';
 import './style.css';
 
 const github = 'https://github.com/TurgayAcar49/basepulse';
+const VerifiedAnalytics = lazy(() => import('./verified/VerifiedAnalytics.tsx'));
 const navigation = [
   { id: 'overview', label: 'Overview', turkish: 'Genel bakış', icon: LayoutGrid },
   { id: 'comparison', label: 'Protocol comparison', turkish: 'Protokol karşılaştırması', icon: BarChart3 },
   { id: 'retention', label: 'User retention', turkish: 'Kullanıcı elde tutma', icon: Repeat2 },
   { id: 'wallets', label: 'Wallet behaviour', turkish: 'Cüzdan davranışı', icon: Wallet },
+  { id: 'verified', label: 'Verified Analytics', turkish: 'Doğrulanmış Analiz', icon: ShieldCheck },
   { id: 'methodology', label: 'Methodology', turkish: 'Metodoloji', icon: GitFork },
   { id: 'sources', label: 'Data sources', turkish: 'Veri kaynakları', icon: Database },
   { id: 'about', label: 'About', turkish: 'Hakkında', icon: Info },
@@ -217,6 +219,7 @@ function Dashboard({ language, switchLanguage }: { language: Language; switchLan
   const { t, dayRange, count, percent, updatedLabel } = useFormat();
   const [range, setRange] = useState<ActivityRange>(30);
   const [active, setActive] = useState(window.location.hash.slice(1) || 'overview');
+  const [showVerifier, setShowVerifier] = useState(window.location.hash === '#verified');
   const [menu, setMenu] = useState(false);
   const [request, setRequest] = useState(0);
   const [state, setState] = useState<State>({ status: 'loading' });
@@ -231,7 +234,10 @@ function Dashboard({ language, switchLanguage }: { language: Language; switchLan
     return () => controller.abort();
   }, [request]);
   useEffect(() => {
-    const onHash = () => setActive(window.location.hash.slice(1) || 'overview');
+    const onHash = () => {
+      setActive(window.location.hash.slice(1) || 'overview');
+      if (window.location.hash === '#verified') setShowVerifier(true);
+    };
     const onEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setMenu(false);
     };
@@ -255,12 +261,12 @@ function Dashboard({ language, switchLanguage }: { language: Language; switchLan
       </a>
       <nav aria-label={t('Dashboard sections', 'Panel bölümleri')}>
         <span className="nav-label">{t('ANALYTICS', 'ANALİZ')}</span>
-        {navigation.slice(0, 4).map(({ id, label, turkish, icon: Icon }) =>
+        {navigation.slice(0, 5).map(({ id, label, turkish, icon: Icon }) =>
           <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined} onClick={() => setMenu(false)}>
             <Icon size={17} />{t(label, turkish)}{active === id && <span className="active-dot" />}
           </a>)}
         <span className="nav-label nav-separator">{t('RESOURCES', 'KAYNAKLAR')}</span>
-        {navigation.slice(4).map(({ id, label, turkish, icon: Icon }) =>
+        {navigation.slice(5).map(({ id, label, turkish, icon: Icon }) =>
           <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined} onClick={() => setMenu(false)}>
             <Icon size={17} />{t(label, turkish)}{active === id && <span className="active-dot" />}
           </a>)}
@@ -336,6 +342,17 @@ function Dashboard({ language, switchLanguage }: { language: Language; switchLan
           <ScoreRanking metrics={metrics} />
         </div>
         <Comparison metrics={metrics} range={range} snapshot={snapshot} />
+        <section id="verified" className="panel detail verified-panel" aria-labelledby="verified-title">
+          <div className="panel-header"><div>
+            <h2 id="verified-title">{t('Verified Analytics', 'Doğrulanmış Analiz')}</h2>
+            <p>{t('Pilot report · Base Sepolia', 'Pilot rapor · Base Sepolia')}</p>
+          </div></div>
+          {showVerifier ? <Suspense fallback={<p className="verified-entry" role="status">{t('Loading verifier…', 'Doğrulayıcı yükleniyor…')}</p>}>
+            <VerifiedAnalytics />
+          </Suspense> : <div className="verified-entry">
+            <button type="button" onClick={() => setShowVerifier(true)}>{t('Open report verifier', 'Rapor doğrulayıcıyı aç')}</button>
+          </div>}
+        </section>
         <Details metrics={metrics} range={range} snapshot={snapshot} />
       </main>
     </div>

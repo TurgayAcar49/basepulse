@@ -1,0 +1,1388 @@
+{
+  "version": 1,
+  "chainId": 8453,
+  "collectedAt": "2026-12-26T14:01:36.670Z",
+  "source": {
+    "name": "Tenderly · Base RPC",
+    "url": "https://docs.tenderly.co/node-rpc/overview#public-endpoint-limits"
+  },
+  "observation": {
+    "start": 20738,
+    "cohortStart": 20753,
+    "cohortEnd": 20783,
+    "end": 20813
+  },
+  "coverage": {
+    "blocks": 8436,
+    "slotsPerDay": 8,
+    "secondsPerSlot": 4,
+    "firstBlock": 52489188,
+    "lastBlock": 75212781,
+    "finalizedAtBlock": 75506960
+  },
+  "contracts": [
+    {
+      "id": "aerodrome",
+      "contracts": [
+        [
+          "Classic Router",
+          "0xcF77a3Ba9A5CA399B7c97c74d54e5b1Beb874E43",
+          "https://github.com/aerodrome-finance/contracts#deployments"
+        ],
+        [
+          "Slipstream Router",
+          "0xBE6D8f0d05cC4be24d5167a3eF062215bE6D18a5",
+          "https://github.com/aerodrome-finance/slipstream#initial-deployment"
+        ],
+        [
+          "Slipstream Gauge Caps Router",
+          "0xcbBb8035cAc7D4B3Ca7aBb74cF7BdF900215Ce0D",
+          "https://github.com/aerodrome-finance/slipstream#gauge-caps-deployment"
+        ],
+        [
+          "Slipstream Gauges V3 Router",
+          "0x698Cb2b6dd822994581fEa6eA4Fc755d1363A92F",
+          "https://github.com/aerodrome-finance/slipstream#gauges-v3-deployment"
+        ]
+      ]
+    },
+    {
+      "id": "uniswap",
+      "contracts": [
+        [
+          "SwapRouter02",
+          "0x2626664c2603336E57B271c5C0b26F421741e481",
+          "https://developers.uniswap.org/docs/protocols/v3/deployments/v3-base-deployments"
+        ],
+        [
+          "Universal Router v2.0",
+          "0x6fF5693b99212Da76ad316178A184AB56D299b43",
+          "https://github.com/Uniswap/universal-router/blob/main/deploy-addresses/base.json"
+        ],
+        [
+          "Universal Router v2.1.1",
+          "0xFdf682F51FE81Aa4898F0AE2163d8A55c127fbC7",
+          "https://github.com/Uniswap/universal-router/blob/main/deploy-addresses/base.json"
+        ],
+        [
+          "Universal Router v2.1.2",
+          "0xd6145b2D3F379919E8CdEda7B97e37c4b2Ca9c40",
+          "https://github.com/Uniswap/universal-router/blob/main/deploy-addresses/base.json"
+        ],
+        [
+          "Universal Router v2.3.1",
+          "0x0000000000f3C8B616435Bd4CF6fd1486AFD02C8",
+          "https://github.com/Uniswap/universal-router/blob/main/deploy-addresses/base.json"
+        ]
+      ]
+    },
+    {
+      "id": "pancakeswap",
+      "contracts": [
+        [
+          "V3 Swap Router",
+          "0x1b81D678ffb9C0263b24A97847620C99d213eB14",
+          "https://developer.pancakeswap.finance/contracts/v3/addresses"
+        ],
+        [
+          "V3 Universal Router",
+          "0xFE6508f0015C778Bdcc1fB5465bA5ebE224C9912",
+          "https://github.com/pancakeswap/pancake-developer/blob/master/docs/pages/contracts/universal-router/addresses.md#pancakeswap-v3-universal-router-addresses"
+        ],
+        [
+          "Infinity Universal Router",
+          "0xd9C500DfF816a1Da21A48A732d3498Bf09dc9AEB",
+          "https://github.com/pancakeswap/pancake-developer/blob/master/docs/pages/contracts/universal-router/addresses.md#pancakeswap-infinity-universal-router-addresses"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "protocol": "aerodrome",
+      "hash": "0x04bff348536e8f7b4ec7a96c686d06f466ce00154f86ef96c2e0b91a50867089",
+      "block": 52489188,
+      "day": 20738
+    },
+    {
+      "protocol": "uniswap",
+      "hash": "0x38a0682354dd0d3d2c9948d134770201f968e3963dd71f1689d2ab63cc60ae5f",
+      "block": 52489188,
+      "day": 20738
+    },
+    {
+      "protocol": "uniswap",
+      "hash": "0x777c8064bf1cc58e6d276e9a27ac83f5a950a46bd20a90e2bcb9a3af44ee5306",
+      "block": 52489189,
+      "day": 20738
+    },
+    {
+      "protocol": "aerodrome",
+      "hash": "0x40e6fe2569b55da711ee7aa5e03ce7ee85b16db17677d56c706499d4a3aefeab",
+      "block": 52489189,
+      "day": 20738
+    },
+    {
+      "protocol": "aerodrome",
+      "hash": "0x3f326455bd64fa3dc8b1b1f241eb6b5d8b176e9b154561f8a8dc4279cdf4cede",
+      "block": 52494588,
+      "day": 20738
+    },
+    {
+      "protocol": "uniswap",
+      "hash": "0xe27dfb49c4b31ea2d08454c58b075abc39953f12c98fc02acb02268278567bd9",
+      "block": 52494589,
+      "day": 20738
+    },
+    {
+      "protocol": "pancakeswap",
+      "hash": "0x185825f744b30413971c180430f5d6a1aac5079ae581a917220935c3e11042c4",
+      "block": 52510789,
+      "day": 20738
+    },
+    {
+      "protocol": "pancakeswap",
+      "hash": "0xf276f19c8a08d409282f4230ebf5fa0b93211b7300f54b295658951a4b22d615",
+      "block": 52737386,
+      "day": 20743
+    },
+    {
+      "protocol": "pancakeswap",
+      "hash": "0xfa64aceb876f914cfd236c89e342edd17a65839b335f66b8252654e1a235db92",
+      "block": 52763346,
+      "day": 20744
+    }
+  ],
+  "results": {
+    "7": {
+      "all": {
+        "transactions": 748,
+        "active": 388,
+        "returning": 67,
+        "oneTime": 276,
+        "singleDay": 45,
+        "returningRate": 0.17268041237113402,
+        "retention7": 0.06362672322375397,
+        "retention30": 0.11664899257688228,
+        "cohort": 943,
+        "returned7": 60,
+        "returned30": 110,
+        "average": 1.9278350515463918,
+        "score": 12.845710662395732,
+        "daily": [
+          {
+            "day": 20806,
+            "transactions": 92,
+            "wallets": 70
+          },
+          {
+            "day": 20807,
+            "transactions": 95,
+            "wallets": 69
+          },
+          {
+            "day": 20808,
+            "transactions": 103,
+            "wallets": 73
+          },
+          {
+            "day": 20809,
+            "transactions": 95,
+            "wallets": 69
+          },
+          {
+            "day": 20810,
+            "transactions": 92,
+            "wallets": 70
+          },
+          {
+            "day": 20811,
+            "transactions": 166,
+            "wallets": 87
+          },
+          {
+            "day": 20812,
+            "transactions": 105,
+            "wallets": 81
+          }
+        ]
+      },
+      "aerodrome": {
+        "transactions": 210,
+        "active": 40,
+        "returning": 15,
+        "oneTime": 21,
+        "singleDay": 4,
+        "returningRate": 0.375,
+        "retention7": 0.02727272727272727,
+        "retention30": 0.09090909090909091,
+        "cohort": 110,
+        "returned7": 3,
+        "returned30": 10,
+        "average": 5.25,
+        "score": 19.181818181818187,
+        "daily": [
+          {
+            "day": 20806,
+            "transactions": 24,
+            "wallets": 12
+          },
+          {
+            "day": 20807,
+            "transactions": 29,
+            "wallets": 15
+          },
+          {
+            "day": 20808,
+            "transactions": 38,
+            "wallets": 18
+          },
+          {
+            "day": 20809,
+            "transactions": 25,
+            "wallets": 14
+          },
+          {
+            "day": 20810,
+            "transactions": 26,
+            "wallets": 13
+          },
+          {
+            "day": 20811,
+            "transactions": 41,
+            "wallets": 22
+          },
+          {
+            "day": 20812,
+            "transactions": 27,
+            "wallets": 16
+          }
+        ]
+      },
+      "uniswap": {
+        "transactions": 536,
+        "active": 347,
+        "returning": 52,
+        "oneTime": 254,
+        "singleDay": 41,
+        "returningRate": 0.14985590778097982,
+        "retention7": 0.06806930693069307,
+        "retention30": 0.1188118811881188,
+        "cohort": 808,
+        "returned7": 55,
+        "returned30": 96,
+        "average": 1.5446685878962536,
+        "score": 12.108097697377806,
+        "daily": [
+          {
+            "day": 20806,
+            "transactions": 68,
+            "wallets": 58
+          },
+          {
+            "day": 20807,
+            "transactions": 66,
+            "wallets": 54
+          },
+          {
+            "day": 20808,
+            "transactions": 65,
+            "wallets": 55
+          },
+          {
+            "day": 20809,
+            "transactions": 70,
+            "wallets": 55
+          },
+          {
+            "day": 20810,
+            "transactions": 65,
+            "wallets": 56
+          },
+          {
+            "day": 20811,
+            "transactions": 125,
+            "wallets": 65
+          },
+          {
+            "day": 20812,
+            "transactions": 77,
+            "wallets": 64
+          }
+        ]
+      },
+      "pancakeswap": {
+        "transactions": 2,
+        "active": 2,
+        "returning": 0,
+        "oneTime": 2,
+        "singleDay": 0,
+        "returningRate": 0,
+        "retention7": 0.08571428571428572,
+        "retention30": 0.11428571428571428,
+        "cohort": 35,
+        "returned7": 3,
+        "returned30": 4,
+        "average": 1,
+        "score": 6.2857142857142865,
+        "daily": [
+          {
+            "day": 20806,
+            "transactions": 0,
+            "wallets": 0
+          },
+          {
+            "day": 20807,
+            "transactions": 0,
+            "wallets": 0
+          },
+          {
+            "day": 20808,
+            "transactions": 0,
+            "wallets": 0
+          },
+          {
+            "day": 20809,
+            "transactions": 0,
+            "wallets": 0
+          },
+          {
+            "day": 20810,
+            "transactions": 1,
+            "wallets": 1
+          },
+          {
+            "day": 20811,
+            "transactions": 0,
+            "wallets": 0
+          },
+          {
+            "day": 20812,
+            "transactions": 1,
+            "wallets": 1
+          }
+        ]
+      }
+    },
+    "14": {
+      "all": {
+        "transactions": 1477,
+        "active": 673,
+        "returning": 152,
+        "oneTime": 481,
+        "singleDay": 40,
+        "returningRate": 0.22585438335809807,
+        "retention7": 0.06362672322375397,
+        "retention30": 0.11664899257688228,
+        "cohort": 943,
+        "returned7": 60,
+        "returned30": 110,
+        "average": 2.1946508172362558,
+        "score": 14.972669501874295,
+        "daily": [
+          {
+            "day": 20799,
+            "transactions": 112,
+            "wallets": 77
+          },
+          {
+            "day": 20800,
+            "transactions": 96,
+            "wallets": 73
+          },
+          {
+            "day": 20801,
+            "transactions": 147,
+            "wallets": 100
+          },
+          {
+            "day": 20802,
+            "transactions": 85,
+            "wallets": 70
+          },
+          {
+            "day": 20803,
+            "transactions": 88,
+            "wallets": 67
+          },
+          {
+            "day": 20804,
+            "transactions": 93,
+            "wallets": 65
+          },
+          {
+            "day": 20805,
+            "transactions": 108,
+            "wallets": 85
+          },
+          {
+            "day": 20806,
+            "transactions": 92,
+            "wallets": 70
+          },
+          {
+            "day": 20807,
+            "transactions": 95,
+            "wallets": 69
+          },
+          {
+            "day": 20808,
+            "transactions": 103,
+            "wallets": 73
+          },
+          {
+            "day": 20809,
+            "transactions": 95,
+            "wallets": 69
+          },
+          {
+            "day": 20810,
+            "transactions": 92,
+            "wallets": 70
+          },
+          {
+            "day": 20811,
+            "transactions": 166,
+            "wallets": 87
+          },
+          {
+            "day": 20812,
+            "transactions": 105,
+            "wallets": 81
+          }
+        ]
+      },
+      "aerodrome": {
+        "transactions": 427,
+        "active": 73,
+        "returning": 17,
+        "oneTime": 52,
+        "singleDay": 4,
+        "returningRate": 0.2328767123287671,
+        "retention7": 0.02727272727272727,
+        "retention30": 0.09090909090909091,
+        "cohort": 110,
+        "returned7": 3,
+        "returned30": 10,
+        "average": 5.8493150684931505,
+        "score": 13.49688667496887,
+        "daily": [
+          {
+            "day": 20799,
+            "transactions": 39,
+            "wallets": 15
+          },
+          {
+            "day": 20800,
+            "transactions": 35,
+            "wallets": 20
+          },
+          {
+            "day": 20801,
+            "transactions": 34,
+            "wallets": 22
+          },
+          {
+            "day": 20802,
+            "transactions": 25,
+            "wallets": 14
+          },
+          {
+            "day": 20803,
+            "transactions": 23,
+            "wallets": 12
+          },
+          {
+            "day": 20804,
+            "transactions": 30,
+            "wallets": 14
+          },
+          {
+            "day": 20805,
+            "transactions": 31,
+            "wallets": 16
+          },
+          {
+            "day": 20806,
+            "transactions": 24,
+            "wallets": 12
+          },
+          {
+            "day": 20807,
+            "transactions": 29,
+            "wallets": 15
+          },
+          {
+            "day": 20808,
+            "transactions": 38,
+            "wallets": 18
+          },
+          {
+            "day": 20809,
+            "transactions": 25,
+            "wallets": 14
+          },
+          {
+            "day": 20810,
+            "transactions": 26,
+            "wallets": 13
+          },
+          {
+            "day": 20811,
+            "transactions": 41,
+            "wallets": 22
+          },
+          {
+            "day": 20812,
+            "transactions": 27,
+            "wallets": 16
+          }
+        ]
+      },
+      "uniswap": {
+        "transactions": 1042,
+        "active": 594,
+        "returning": 135,
+        "oneTime": 423,
+        "singleDay": 36,
+        "returningRate": 0.22727272727272727,
+        "retention7": 0.06806930693069307,
+        "retention30": 0.1188118811881188,
+        "cohort": 808,
+        "returned7": 55,
+        "returned30": 96,
+        "average": 1.754208754208754,
+        "score": 15.204770477047704,
+        "daily": [
+          {
+            "day": 20799,
+            "transactions": 73,
+            "wallets": 62
+          },
+          {
+            "day": 20800,
+            "transactions": 60,
+            "wallets": 52
+          },
+          {
+            "day": 20801,
+            "transactions": 111,
+            "wallets": 76
+          },
+          {
+            "day": 20802,
+            "transactions": 60,
+            "wallets": 56
+          },
+          {
+            "day": 20803,
+            "transactions": 63,
+            "wallets": 53
+          },
+          {
+            "day": 20804,
+            "transactions": 62,
+            "wallets": 50
+          },
+          {
+            "day": 20805,
+            "transactions": 77,
+            "wallets": 69
+          },
+          {
+            "day": 20806,
+            "transactions": 68,
+            "wallets": 58
+          },
+          {
+            "day": 20807,
+            "transactions": 66,
+            "wallets": 54
+          },
+          {
+            "day": 20808,
+            "transactions": 65,
+            "wallets": 55
+          },
+          {
+            "day": 20809,
+            "transactions": 70,
+            "wallets": 55
+          },
+          {
+            "day": 20810,
+            "transactions": 65,
+            "wallets": 56
+          },
+          {
+            "day": 20811,
+            "transactions": 125,
+            "wallets": 65
+          },
+          {
+            "day": 20812,
+            "transactions": 77,
+            "wallets": 64
+          }
+        ]
+      },
+      "pancakeswap": {
+        "transactions": 8,
+        "active": 8,
+        "returning": 0,
+        "oneTime": 8,
+        "singleDay": 0,
+        "returningRate": 0,
+        "retention7": 0.08571428571428572,
+        "retention30": 0.11428571428571428,
+        "cohort": 35,
+        "returned7": 3,
+        "returned30": 4,
+        "average": 1,
+        "score": 6.2857142857142865,
+        "daily": [
+          {
+            "day": 20799,
+            "transactions": 0,
+            "wallets": 0
+          },
+          {
+            "day": 20800,
+            "transactions": 1,
+            "wallets": 1
+          },
+          {
+            "day": 20801,
+            "transactions": 2,
+            "wallets": 2
+          },
+          {
+            "day": 20802,
+            "transactions": 0,
+            "wallets": 0
+          },
+          {
+            "day": 20803,
+            "transactions": 2,
+            "wallets": 2
+          },
+          {
+            "day": 20804,
+            "transactions": 1,
+            "wallets": 1
+          },
+          {
+            "day": 20805,
+            "transactions": 0,
+            "wallets": 0
+          },
+          {
+            "day": 20806,
+            "transactions": 0,
+            "wallets": 0
+          },
+          {
+            "day": 20807,
+            "transactions": 0,
+            "wallets": 0
+          },
+          {
+            "day": 20808,
+            "transactions": 0,
+            "wallets": 0
+          },
+          {
+            "day": 20809,
+            "transactions": 0,
+            "wallets": 0
+          },
+          {
+            "day": 20810,
+            "transactions": 1,
+            "wallets": 1
+          },
+          {
+            "day": 20811,
+            "transactions": 0,
+            "wallets": 0
+          },
+          {
+            "day": 20812,
+            "transactions": 1,
+            "wallets": 1
+          }
+        ]
+      }
+    },
+    "30": {
+      "all": {
+        "transactions": 2634,
+        "active": 1196,
+        "returning": 229,
+        "oneTime": 907,
+        "singleDay": 60,
+        "returningRate": 0.19147157190635453,
+        "retention7": 0.06362672322375397,
+        "retention30": 0.11664899257688228,
+        "cohort": 943,
+        "returned7": 60,
+        "returned30": 110,
+        "average": 2.202341137123746,
+        "score": 13.597357043804553,
+        "daily": [
+          {
+            "day": 20783,
+            "transactions": 55,
+            "wallets": 40
+          },
+          {
+            "day": 20784,
+            "transactions": 77,
+            "wallets": 62
+          },
+          {
+            "day": 20785,
+            "transactions": 62,
+            "wallets": 44
+          },
+          {
+            "day": 20786,
+            "transactions": 46,
+            "wallets": 43
+          },
+          {
+            "day": 20787,
+            "transactions": 56,
+            "wallets": 42
+          },
+          {
+            "day": 20788,
+            "transactions": 67,
+            "wallets": 50
+          },
+          {
+            "day": 20789,
+            "transactions": 54,
+            "wallets": 36
+          },
+          {
+            "day": 20790,
+            "transactions": 82,
+            "wallets": 53
+          },
+          {
+            "day": 20791,
+            "transactions": 125,
+            "wallets": 76
+          },
+          {
+            "day": 20792,
+            "transactions": 69,
+            "wallets": 55
+          },
+          {
+            "day": 20793,
+            "transactions": 57,
+            "wallets": 45
+          },
+          {
+            "day": 20794,
+            "transactions": 51,
+            "wallets": 38
+          },
+          {
+            "day": 20795,
+            "transactions": 91,
+            "wallets": 56
+          },
+          {
+            "day": 20796,
+            "transactions": 104,
+            "wallets": 83
+          },
+          {
+            "day": 20797,
+            "transactions": 70,
+            "wallets": 52
+          },
+          {
+            "day": 20798,
+            "transactions": 91,
+            "wallets": 72
+          },
+          {
+            "day": 20799,
+            "transactions": 112,
+            "wallets": 77
+          },
+          {
+            "day": 20800,
+            "transactions": 96,
+            "wallets": 73
+          },
+          {
+            "day": 20801,
+            "transactions": 147,
+            "wallets": 100
+          },
+          {
+            "day": 20802,
+            "transactions": 85,
+            "wallets": 70
+          },
+          {
+            "day": 20803,
+            "transactions": 88,
+            "wallets": 67
+          },
+          {
+            "day": 20804,
+            "transactions": 93,
+            "wallets": 65
+          },
+          {
+            "day": 20805,
+            "transactions": 108,
+            "wallets": 85
+          },
+          {
+            "day": 20806,
+            "transactions": 92,
+            "wallets": 70
+          },
+          {
+            "day": 20807,
+            "transactions": 95,
+            "wallets": 69
+          },
+          {
+            "day": 20808,
+            "transactions": 103,
+            "wallets": 73
+          },
+          {
+            "day": 20809,
+            "transactions": 95,
+            "wallets": 69
+          },
+          {
+            "day": 20810,
+            "transactions": 92,
+            "wallets": 70
+          },
+          {
+            "day": 20811,
+            "transactions": 166,
+            "wallets": 87
+          },
+          {
+            "day": 20812,
+            "transactions": 105,
+            "wallets": 81
+          }
+        ]
+      },
+      "aerodrome": {
+        "transactions": 623,
+        "active": 113,
+        "returning": 25,
+        "oneTime": 85,
+        "singleDay": 3,
+        "returningRate": 0.22123893805309736,
+        "retention7": 0.02727272727272727,
+        "retention30": 0.09090909090909091,
+        "cohort": 110,
+        "returned7": 3,
+        "returned30": 10,
+        "average": 5.513274336283186,
+        "score": 13.031375703942077,
+        "daily": [
+          {
+            "day": 20783,
+            "transactions": 6,
+            "wallets": 6
+          },
+          {
+            "day": 20784,
+            "transactions": 5,
+            "wallets": 5
+          },
+          {
+            "day": 20785,
+            "transactions": 0,
+            "wallets": 0
+          },
+          {
+            "day": 20786,
+            "transactions": 7,
+            "wallets": 7
+          },
+          {
+            "day": 20787,
+            "transactions": 4,
+            "wallets": 4
+          },
+          {
+            "day": 20788,
+            "transactions": 6,
+            "wallets": 6
+          },
+          {
+            "day": 20789,
+            "transactions": 9,
+            "wallets": 4
+          },
+          {
+            "day": 20790,
+            "transactions": 12,
+            "wallets": 6
+          },
+          {
+            "day": 20791,
+            "transactions": 24,
+            "wallets": 14
+          },
+          {
+            "day": 20792,
+            "transactions": 12,
+            "wallets": 9
+          },
+          {
+            "day": 20793,
+            "transactions": 12,
+            "wallets": 8
+          },
+          {
+            "day": 20794,
+            "transactions": 4,
+            "wallets": 4
+          },
+          {
+            "day": 20795,
+            "transactions": 30,
+            "wallets": 7
+          },
+          {
+            "day": 20796,
+            "transactions": 24,
+            "wallets": 8
+          },
+          {
+            "day": 20797,
+            "transactions": 17,
+            "wallets": 7
+          },
+          {
+            "day": 20798,
+            "transactions": 24,
+            "wallets": 11
+          },
+          {
+            "day": 20799,
+            "transactions": 39,
+            "wallets": 15
+          },
+          {
+            "day": 20800,
+            "transactions": 35,
+            "wallets": 20
+          },
+          {
+            "day": 20801,
+            "transactions": 34,
+            "wallets": 22
+          },
+          {
+            "day": 20802,
+            "transactions": 25,
+            "wallets": 14
+          },
+          {
+            "day": 20803,
+            "transactions": 23,
+            "wallets": 12
+          },
+          {
+            "day": 20804,
+            "transactions": 30,
+            "wallets": 14
+          },
+          {
+            "day": 20805,
+            "transactions": 31,
+            "wallets": 16
+          },
+          {
+            "day": 20806,
+            "transactions": 24,
+            "wallets": 12
+          },
+          {
+            "day": 20807,
+            "transactions": 29,
+            "wallets": 15
+          },
+          {
+            "day": 20808,
+            "transactions": 38,
+            "wallets": 18
+          },
+          {
+            "day": 20809,
+            "transactions": 25,
+            "wallets": 14
+          },
+          {
+            "day": 20810,
+            "transactions": 26,
+            "wallets": 13
+          },
+          {
+            "day": 20811,
+            "transactions": 41,
+            "wallets": 22
+          },
+          {
+            "day": 20812,
+            "transactions": 27,
+            "wallets": 16
+          }
+        ]
+      },
+      "uniswap": {
+        "transactions": 1974,
+        "active": 1060,
+        "returning": 210,
+        "oneTime": 793,
+        "singleDay": 57,
+        "returningRate": 0.19811320754716982,
+        "retention7": 0.06806930693069307,
+        "retention30": 0.1188118811881188,
+        "cohort": 808,
+        "returned7": 55,
+        "returned30": 96,
+        "average": 1.8622641509433961,
+        "score": 14.038389688025408,
+        "daily": [
+          {
+            "day": 20783,
+            "transactions": 47,
+            "wallets": 32
+          },
+          {
+            "day": 20784,
+            "transactions": 66,
+            "wallets": 51
+          },
+          {
+            "day": 20785,
+            "transactions": 60,
+            "wallets": 42
+          },
+          {
+            "day": 20786,
+            "transactions": 36,
+            "wallets": 33
+          },
+          {
+            "day": 20787,
+            "transactions": 52,
+            "wallets": 38
+          },
+          {
+            "day": 20788,
+            "transactions": 56,
+            "wallets": 40
+          },
+          {
+            "day": 20789,
+            "transactions": 44,
+            "wallets": 33
+          },
+          {
+            "day": 20790,
+            "transactions": 68,
+            "wallets": 47
+          },
+          {
+            "day": 20791,
+            "transactions": 101,
+            "wallets": 64
+          },
+          {
+            "day": 20792,
+            "transactions": 56,
+            "wallets": 45
+          },
+          {
+            "day": 20793,
+            "transactions": 44,
+            "wallets": 36
+          },
+          {
+            "day": 20794,
+            "transactions": 47,
+            "wallets": 34
+          },
+          {
+            "day": 20795,
+            "transactions": 61,
+            "wallets": 49
+          },
+          {
+            "day": 20796,
+            "transactions": 78,
+            "wallets": 74
+          },
+          {
+            "day": 20797,
+            "transactions": 51,
+            "wallets": 43
+          },
+          {
+            "day": 20798,
+            "transactions": 65,
+            "wallets": 59
+          },
+          {
+            "day": 20799,
+            "transactions": 73,
+            "wallets": 62
+          },
+          {
+            "day": 20800,
+            "transactions": 60,
+            "wallets": 52
+          },
+          {
+            "day": 20801,
+            "transactions": 111,
+            "wallets": 76
+          },
+          {
+            "day": 20802,
+            "transactions": 60,
+            "wallets": 56
+          },
+          {
+            "day": 20803,
+            "transactions": 63,
+            "wallets": 53
+          },
+          {
+            "day": 20804,
+            "transactions": 62,
+            "wallets": 50
+          },
+          {
+            "day": 20805,
+            "transactions": 77,
+            "wallets": 69
+          },
+          {
+            "day": 20806,
+            "transactions": 68,
+            "wallets": 58
+          },
+          {
+            "day": 20807,
+            "transactions": 66,
+            "wallets": 54
+          },
+          {
+            "day": 20808,
+            "transactions": 65,
+            "wallets": 55
+          },
+          {
+            "day": 20809,
+            "transactions": 70,
+            "wallets": 55
+          },
+          {
+            "day": 20810,
+            "transactions": 65,
+            "wallets": 56
+          },
+          {
+            "day": 20811,
+            "transactions": 125,
+            "wallets": 65
+          },
+          {
+            "day": 20812,
+            "transactions": 77,
+            "wallets": 64
+          }
+        ]
+      },
+      "pancakeswap": {
+        "transactions": 37,
+        "active": 35,
+        "returning": 2,
+        "oneTime": 33,
+        "singleDay": 0,
+        "returningRate": 0.05714285714285714,
+        "retention7": 0.08571428571428572,
+        "retention30": 0.11428571428571428,
+        "cohort": 35,
+        "returned7": 3,
+        "returned30": 4,
+        "average": 1.0571428571428572,
+        "score": 8.571428571428571,
+        "daily": [
+          {
+            "day": 20783,
+            "transactions": 2,
+            "wallets": 2
+          },
+          {
+            "day": 20784,
+            "transactions": 6,
+            "wallets": 6
+          },
+          {
+            "day": 20785,
+            "transactions": 2,
+            "wallets": 2
+          },
+          {
+            "day": 20786,
+            "transactions": 3,
+            "wallets": 3
+          },
+          {
+            "day": 20787,
+            "transactions": 0,
+            "wallets": 0
+          },
+          {
+            "day": 20788,
+            "transactions": 5,
+            "wallets": 5
+          },
+          {
+            "day": 20789,
+            "transactions": 1,
+            "wallets": 1
+          },
+          {
+            "day": 20790,
+            "transactions": 2,
+            "wallets": 2
+          },
+          {
+            "day": 20791,
+            "transactions": 0,
+            "wallets": 0
+          },
+          {
+            "day": 20792,
+            "transactions": 1,
+            "wallets": 1
+          },
+          {
+            "day": 20793,
+            "transactions": 1,
+            "wallets": 1
+          },
+          {
+            "day": 20794,
+            "transactions": 0,
+            "wallets": 0
+          },
+          {
+            "day": 20795,
+            "transactions": 0,
+            "wallets": 0
+          },
+          {
+            "day": 20796,
+            "transactions": 2,
+            "wallets": 2
+          },
+          {
+            "day": 20797,
+            "transactions": 2,
+            "wallets": 2
+          },
+          {
+            "day": 20798,
+            "transactions": 2,
+            "wallets": 2
+          },
+          {
+            "day": 20799,
+            "transactions": 0,
+            "wallets": 0
+          },
+          {
+            "day": 20800,
+            "transactions": 1,
+            "wallets": 1
+          },
+          {
+            "day": 20801,
+            "transactions": 2,
+            "wallets": 2
+          },
+          {
+            "day": 20802,
+            "transactions": 0,
+            "wallets": 0
+          },
+          {
+            "day": 20803,
+            "transactions": 2,
+            "wallets": 2
+          },
+          {
+            "day": 20804,
+            "transactions": 1,
+            "wallets": 1
+          },
+          {
+            "day": 20805,
+            "transactions": 0,
+            "wallets": 0
+          },
+          {
+            "day": 20806,
+            "transactions": 0,
+            "wallets": 0
+          },
+          {
+            "day": 20807,
+            "transactions": 0,
+            "wallets": 0
+          },
+          {
+            "day": 20808,
+            "transactions": 0,
+            "wallets": 0
+          },
+          {
+            "day": 20809,
+            "transactions": 0,
+            "wallets": 0
+          },
+          {
+            "day": 20810,
+            "transactions": 1,
+            "wallets": 1
+          },
+          {
+            "day": 20811,
+            "transactions": 0,
+            "wallets": 0
+          },
+          {
+            "day": 20812,
+            "transactions": 1,
+            "wallets": 1
+          }
+        ]
+      }
+    }
+  }
+}
