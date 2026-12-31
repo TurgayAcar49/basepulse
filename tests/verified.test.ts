@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { Attribution } from 'ox/erc8021';
-import { concatHex, type EIP1193Provider, type Hex } from 'viem';
+import { concatHex, recoverTypedDataAddress, type EIP1193Provider, type Hex } from 'viem';
 import { checkTimestamp, dataSuffix, sendTimestamp, signPublisherProof, timestampData } from '../src/verified/eas.ts';
 import { discoverWallets, type DiscoveredWallet } from '../src/verified/providers.ts';
-import { BUILDER_CODE, EAS_ADDRESS, hashReport, parseProof, PUBLISHER_ADDRESS, verifyPublisher } from '../src/verified/report.ts';
+import { BUILDER_CODE, EAS_ADDRESS, hashReport, isDigest, parseProof, PUBLISHER_ADDRESS, publisherMessage, verifyPublisher } from '../src/verified/report.ts';
 
 const pilotHash = '0xac5bf94ca35e4864077e773642992ef07a76cc2497d83ac4ee88691f73a035eb';
 const otherHash = `0x${'11'.repeat(32)}` as Hex;
@@ -20,6 +20,22 @@ test('hashes the exact frozen pilot report and detects a changed byte', async ()
   const text = new TextEncoder().encode(report.toString('utf8') + ' ');
   assert.notEqual(await hashReport(text.buffer), pilotHash);
   await assert.rejects(hashReport(new ArrayBuffer(0)), /size/);
+});
+
+test('the published EIP-712 proof binds the real pilot bytes to the designated publisher', async () => {
+  const report = await readFile(new URL('../public/verified/initial-report.json', import.meta.url));
+  const release = JSON.parse(await readFile(new URL('../public/verified/release.json', import.meta.url), 'utf8'));
+  const releasedProof = parseProof(JSON.stringify(release.proof));
+  const hash = await hashReport(Uint8Array.from(report).buffer);
+  assert.ok(isDigest(release.transactionHash));
+  assert.equal(releasedProof.reportHash, hash);
+  assert.equal(releasedProof.publisher, PUBLISHER_ADDRESS);
+  assert.equal(await recoverTypedDataAddress({
+    ...publisherMessage(hash), signature: releasedProof.signature,
+  }), PUBLISHER_ADDRESS);
+  assert.notEqual(await recoverTypedDataAddress({
+    ...publisherMessage(otherHash), signature: releasedProof.signature,
+  }), PUBLISHER_ADDRESS);
 });
 
 test('distinguishes finalized, pending and absent timestamps and propagates RPC failure', async () => {

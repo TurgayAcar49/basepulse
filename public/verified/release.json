@@ -1,1 +1,9 @@
-null
+{
+  "transactionHash": "0xc5202e73bf20003e0a74cb6f8ef2201fba1526632ec8da15174708a907180490",
+  "proof": {
+    "version": 1,
+    "publisher": "0x68351DBAa918eb713b8CBbe99FF720b6Ca7f21bf",
+    "reportHash": "0xac5bf94ca35e4864077e773642992ef07a76cc2497d83ac4ee88691f73a035eb",
+    "signature": "0x307e012a7bb11b8f893a563e36baf6f5aa5e45d83c26e9f044ba2418810dbf9e3f2b57204010a25d16f3abd653c112d81c6dd8e6a4374f956769578335db31f01b"
+  }
+}
